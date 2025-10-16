@@ -1,0 +1,2039 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>约翰博尔曼工业装备 - 专业机械密封件解决方案提供商</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <!-- GSAP for advanced animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0B3C5D', // 深蓝色
+                        secondary: '#D9D9D9', // 银灰色
+                        accent: '#FF8C42', // 橙色
+                        dark: '#1D2B36', // 深灰色
+                        light: '#F4F4F4', // 浅灰色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Arial', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'card-hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-gradient-overlay {
+                background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3));
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .nav-scrolled {
+                background-color: rgba(11, 60, 93, 0.95);
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+    <style>
+        /* 自定义样式 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .hero-slide {
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .solution-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .solution-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .news-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .contact-input:focus {
+            border-color: #0B3C5D;
+            box-shadow: 0 0 0 3px rgba(11, 60, 93, 0.2);
+        }
+        
+        /* 轮播图样式 */
+        .carousel {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+        }
+        
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 20;
+        }
+        
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .carousel-indicator.active {
+            background-color: white;
+        }
+        
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 20;
+            transition: background-color 0.3s ease;
+        }
+        
+        .carousel-control:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        .carousel-control-prev {
+            left: 20px;
+        }
+        
+        .carousel-control-next {
+            right: 20px;
+        }
+        
+        /* 移动端菜单 */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100vh;
+            background-color: #0B3C5D;
+            z-index: 100;
+            transition: right 0.3s ease;
+            padding: 20px;
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 90;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* 加载动画 */
+        .loader {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #0B3C5D;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 滚动显示动画 */
+        .fade-in-view {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-white">
+    <!-- 导航栏 -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center">
+                <span class="text-white text-2xl font-bold">约翰博尔曼工业装备</span>
+            </a>
+            
+            <!-- 桌面导航菜单 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-white hover:text-accent transition-all-300">首页</a>
+                <a href="#about" class="text-white hover:text-accent transition-all-300">关于我们</a>
+                <a href="#products" class="text-white hover:text-accent transition-all-300">产品中心</a>
+                <a href="#solutions" class="text-white hover:text-accent transition-all-300">解决方案</a>
+                <a href="#news" class="text-white hover:text-accent transition-all-300">新闻中心</a>
+                <a href="#contact" class="text-white hover:text-accent transition-all-300">联系我们</a>
+            </nav>
+            
+            <!-- 语言切换和搜索 -->
+            <div class="hidden md:flex items-center space-x-4">
+                <div class="relative">
+                    <input type="text" placeholder="搜索..." class="py-1 px-3 rounded-full text-sm text-dark focus:outline-none focus:ring-2 focus:ring-primary">
+                    <button class="absolute right-2 top-1/2 transform -translate-y-1/2 text-dark">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </div>
+                <div class="flex items-center space-x-1 text-white">
+                    <span>中文</span>
+                    <i class="fa fa-angle-down"></i>
+                </div>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button class="md:hidden text-white text-2xl" id="menu-toggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu md:hidden" id="mobile-menu">
+        <div class="flex justify-between items-center mb-8">
+            <span class="text-white text-2xl font-bold">约翰博尔曼工业装备</span>
+            <button class="text-white text-2xl" id="close-menu">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-4">
+            <a href="#home" class="text-white hover:text-accent transition-all-300 py-2 border-b border-gray-700">首页</a>
+            <a href="#about" class="text-white hover:text-accent transition-all-300 py-2 border-b border-gray-700">关于我们</a>
+            <a href="#products" class="text-white hover:text-accent transition-all-300 py-2 border-b border-gray-700">产品中心</a>
+            <a href="#solutions" class="text-white hover:text-accent transition-all-300 py-2 border-b border-gray-700">解决方案</a>
+            <a href="#news" class="text-white hover:text-accent transition-all-300 py-2 border-b border-gray-700">新闻中心</a>
+            <a href="#contact" class="text-white hover:text-accent transition-all-300 py-2 border-b border-gray-700">联系我们</a>
+        </nav>
+        <div class="mt-8">
+            <div class="relative mb-4">
+                <input type="text" placeholder="搜索..." class="py-2 px-4 rounded-full text-sm text-dark w-full focus:outline-none">
+                <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-dark">
+                    <i class="fa fa-search"></i>
+                </button>
+            </div>
+            <div class="flex items-center space-x-2 text-white">
+                <span>语言:</span>
+                <span class="text-accent">中文</span>
+                <span>/</span>
+                <span>English</span>
+            </div>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- 首页横幅轮播 -->
+    <section id="home" class="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item">
+                <div class="hero-slide bg-gradient-overlay" style="background-image: url('https://p11-doubao-search-sign.byteimg.com/labis/9548e1a86e3a91dbd819f05005a54e9a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683479&amp;x-signature=UXMFfM%2FuMqp6FSiwdXV4x%2FfZMcQ%3D');">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent"></div>
+                    <div class="hero-content text-white text-center md:text-left md:ml-16">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4 text-shadow" data-aos="fade-right">专业机械密封解决方案</h1>
+                        <p class="text-xl md:text-2xl mb-8 max-w-2xl text-shadow" data-aos="fade-right" data-aos-delay="100">30年专注于机械密封件研发与生产，为全球客户提供高品质密封产品</p>
+                        <div class="flex flex-col sm:flex-row gap-4" data-aos="fade-up" data-aos-delay="200">
+                            <a href="#products" class="bg-accent hover:bg-accent/90 text-white py-3 px-8 rounded-md font-medium transition-all-300">探索产品</a>
+                            <a href="#contact" class="bg-transparent border-2 border-white hover:bg-white/10 text-white py-3 px-8 rounded-md font-medium transition-all-300">联系我们</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="hero-slide bg-gradient-overlay" style="background-image: url('https://p26-doubao-search-sign.byteimg.com/labis/766e781562902003c8a88da6c0382a9d~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683479&amp;x-signature=q6P5AGbBfxz5ixKHVQP28Bk2iEk%3D');">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent"></div>
+                    <div class="hero-content text-white text-center md:text-left md:ml-16">
+                        <h1 class="text-4xl md:text-6xl font-bold mb-4 text-shadow" data-aos="fade-right">先进制造工艺</h1>
+                        <p class="text-xl md:text-2xl mb-8 max-w-2xl text-shadow" data-aos="fade-right" data-aos-delay="100">引进国际先进设备，实现自动化生产，确保产品一致性与可靠性</p>
+                        <div class="flex flex-col sm:flex-row gap-4" data-aos="fade-up" data-aos-delay="200">
+                            <a href="#about" class="bg-accent hover:bg-accent/90 text-white py-3 px-8 rounded-md font-medium transition-all-300">了解更多</a>
+                            <a href="#contact" class="bg-transparent border-2 border-white hover:bg-white/10 text-white py-3 px-8 rounded-md font-medium transition-all-300">参观工厂</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- 轮播指示器 -->
+        <div class="carousel-indicators">
+            <div class="carousel-indicator active" data-index="0"></div>
+            <div class="carousel-indicator" data-index="1"></div>
+        </div>
+        
+        <!-- 轮播控制按钮 -->
+        <div class="carousel-control carousel-control-prev">
+            <i class="fa fa-angle-left"></i>
+        </div>
+        <div class="carousel-control carousel-control-next">
+            <i class="fa fa-angle-right"></i>
+        </div>
+    </section>
+    
+    <!-- 公司简介 -->
+    <section id="about" class="py-20 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary" data-aos="fade-up">关于我们</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">约翰博尔曼工业装备是一家专业研发、生产、销售机械密封件的高新技术企业，致力于为全球客户提供高品质的密封解决方案</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <img src="https://p26-doubao-search-sign.byteimg.com/labis/766e781562902003c8a88da6c0382a9d~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683479&amp;x-signature=q6P5AGbBfxz5ixKHVQP28Bk2iEk%3D" alt="公司厂房" class="rounded-lg shadow-lg w-full h-auto">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-primary" data-aos="fade-up">公司简介</h3>
+                    <p class="text-gray-700 mb-6" data-aos="fade-up" data-aos-delay="100">约翰博尔曼工业装备(张家港)有限公司成立于2019年12月23日，是一家专业研发、生产、销售机械密封件的高新技术企业。公司作为约翰克兰&amp;博格曼两个经典品牌的组合，致力于全球工业密封技术开发，是国际领先的工业密封装备技术与服务一体的供应商。公司在中国长三角腹地经济科技强市张家港建成了世界一流的生产基地，同时还在合肥、沈阳、大连、重庆、呼和浩特等地设有办事处。</p>
+                    
+                    <h3 class="text-2xl font-bold mb-4 text-primary" data-aos="fade-up" data-aos-delay="200">主营业务</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-md" data-aos="fade-up" data-aos-delay="250">
+                            <h4 class="font-bold mb-2">许可项目</h4>
+                            <p class="text-gray-700 text-sm">各类工程建设活动；施工专业作业；货物进出口；技术进出口；进出口代理；发电业务、输电业务、供（配）电业务（依法须经批准的项目，经相关部门批准后方可开展经营活动，具体经营项目以审批结果为准）</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-md" data-aos="fade-up" data-aos-delay="300">
+                            <h4 class="font-bold mb-2">一般项目</h4>
+                            <p class="text-gray-700 text-sm">金属密封件制造；金属密封件销售；通用设备制造（不含特种设备制造）；机械设备销售；机械设备研发；普通机械设备安装服务；通用设备修理；泵及真空设备销售；阀门和旋塞销售；仪器仪表销售；电气设备销售；五金产品批发；金属材料销售；非金属矿及制品销售；金属矿石销售；机械零件、零部件销售；耐火材料销售；化工产品销售（不含许可类化工产品）；电子专用设备销售；信息咨询服务（不含许可类信息咨询服务）；专业设计服务；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；平面设计（除依法须经批准的项目外，凭营业执照依法自主开展经营活动）</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold mb-4 text-primary" data-aos="fade-up" data-aos-delay="350">综合服务</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-md text-center" data-aos="fade-up" data-aos-delay="400">
+                            <h4 class="font-bold mb-2">售后体验</h4>
+                            <p class="text-accent text-xl font-bold">5.0</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-md text-center" data-aos="fade-up" data-aos-delay="450">
+                            <h4 class="font-bold mb-2">商品体验</h4>
+                            <p class="text-accent text-xl font-bold">5.0</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-md text-center" data-aos="fade-up" data-aos-delay="500">
+                            <h4 class="font-bold mb-2">物流体验</h4>
+                            <p class="text-accent text-xl font-bold">5.0</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-md text-center" data-aos="fade-up" data-aos-delay="550">
+                            <h4 class="font-bold mb-2">咨询体验</h4>
+                            <p class="text-accent text-xl font-bold">3.0</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold mb-4 text-primary" data-aos="fade-up" data-aos-delay="200">核心优势</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start" data-aos="fade-up" data-aos-delay="250">
+                            <div class="bg-primary text-white rounded-full p-2 mr-4 mt-1">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">先进生产设备</h4>
+                                <p class="text-gray-700">引进机械密封自动装配系统、硫化件，摩擦副的自动化视觉检测系统及自动化气密性检测系统</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start" data-aos="fade-up" data-aos-delay="300">
+                            <div class="bg-primary text-white rounded-full p-2 mr-4 mt-1">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">专业研发团队</h4>
+                                <p class="text-gray-700">组建自己的实验室，配备先进检测设备，拥有两口12米深井水泵实况检测台，30多台各种轴径测试台</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start" data-aos="fade-up" data-aos-delay="350">
+                            <div class="bg-primary text-white rounded-full p-2 mr-4 mt-1">
+                                <i class="fa fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">严格质量控制</h4>
+                                <p class="text-gray-700">从图纸设计到产品成型，烧、磨、研、检、装、每一个环节，每一个产品都有严格的控制</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 发展历程 -->
+            <div class="mt-24">
+                <h3 class="text-2xl font-bold mb-12 text-center text-primary" data-aos="fade-up">发展历程</h3>
+                <div class="relative">
+                    <!-- 时间轴线 -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary/20"></div>
+                    
+                    <!-- 时间点 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="md:text-right md:pr-12 mb-12 md:mb-0" data-aos="fade-right">
+                            <div class="md:hidden absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full mt-2"></div>
+                            <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full mt-2"></div>
+                            <h4 class="text-xl font-bold text-primary">2019年</h4>
+                            <p class="text-gray-700">约翰博尔曼工业装备(张家港)有限公司成立，由约翰克兰与博格曼品牌合并组建</p>
+                        </div>
+                        <div class="md:pl-12 md:pt-16" data-aos="fade-left">
+                            <h4 class="text-xl font-bold text-primary">2020年</h4>
+                            <p class="text-gray-700">在张家港建成世界一流的生产基地，引进国际先进生产设备</p>
+                        </div>
+                        <div class="md:text-right md:pr-12 md:pt-16" data-aos="fade-right">
+                            <div class="md:hidden absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full mt-2"></div>
+                            <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full mt-2"></div>
+                            <h4 class="text-xl font-bold text-primary">2021年</h4>
+                            <p class="text-gray-700">建立研发中心，获得多项专利技术，产品质量达到国际标准</p>
+                        </div>
+                        <div class="md:pl-12 md:pt-16" data-aos="fade-left">
+                            <h4 class="text-xl font-bold text-primary">2022年</h4>
+                            <p class="text-gray-700">通过ISO9001质量管理体系认证，在合肥、沈阳等地设立办事处</p>
+                        </div>
+                        <div class="md:text-right md:pr-12 md:pt-16" data-aos="fade-right">
+                            <div class="md:hidden absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full mt-2"></div>
+                            <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full mt-2"></div>
+                            <h4 class="text-xl font-bold text-primary">2023年</h4>
+                            <p class="text-gray-700">产品远销欧美、中东、北非、东南亚等国家和地区，全球客户超过500家</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 产品中心 -->
+    <section id="products" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary" data-aos="fade-up">产品中心</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">我们提供84个系列，1000多种型号的机械密封件，满足不同行业和应用场景的需求</p>
+            </div>
+            
+            <!-- 产品分类筛选 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up" data-aos-delay="300">
+                <button class="product-filter active bg-primary text-white py-2 px-6 rounded-full transition-all-300" data-category="all">全部产品</button>
+                <button class="product-filter bg-gray-200 hover:bg-primary hover:text-white py-2 px-6 rounded-full transition-all-300" data-category="standard">标准密封件</button>
+                <button class="product-filter bg-gray-200 hover:bg-primary hover:text-white py-2 px-6 rounded-full transition-all-300" data-category="custom">定制密封件</button>
+                <button class="product-filter bg-gray-200 hover:bg-primary hover:text:text-white py-2 px-6 rounded-full transition-all-300" data-category="support">密封支持系统</button>
+            </div>
+            
+            <!-- 产品展示 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 产品1 -->
+                <div class="product-card bg-white rounded-lg-8 p-6 rounded-lg shadow-card hover:shadow-card-hover" data-category="standard" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden mb-4 rounded-lg">
+                        <img src="https://p11-doubao-search-search-sign.byteimg.com/labis/9548e1a86e3a91dbd819f05005a54e9a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683479&amp;x-signature=UXMFfM%2FuMqp6FSiwdXV4x%2FfZMcQ%3D" alt="机械密封件" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                        <div class="absolute top-4 right-4 bg-accent text-white text-xs font-bold px-2 py-1 rounded">热销产品</div>
+                    </div>
+                    <h3 class="text-xl-xl font-bold mb-2 text-primary">BIA型机械密封</h3>
+                    <p class="text-gray-600 mb-4">单端面非平衡型机械密封，适用于清水泵、化工泵等旋转轴密封</p>
+                    <div class="flex justify-between items-center">
+                        <button class="view-details text-primary hover:text-accent transition-all-300 flex items-center" data-id="1">
+                            <span>查看详情</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                        <span class="text-sm text-gray-500">型号: BIA-35</span>
+                    </div>
+                </div>
+                
+                <!-- 产品2 -->
+                <div class="product-card bg-white border-8 p-6 rounded-lg shadow-card hover:shadow-card-hover" data-category="standard" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden mb-4 rounded-lg">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/fe204c908e96319bd50aba69b081f0f0~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683479&amp;x-signature=ZHU9L7jXYeMBN3wSZcRTiOEjEbY%3D" alt="机械密封件" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-primary">SB系列型机械密封</h3>
+                    <p class="text-gray-600 mb-4">双端面机械密封，适用于高温、高压、腐蚀性介质等苛刻工况</p>
+                    <div class="flex justify-between items-center">
+                        <button class="view-details text-primary hover:text-accent transition-all-300 flex items-center" data-id="2">
+                            <span>查看详情</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                        <span class="text-sm text-gray-500">型号: SB34J-R</span>
+                    </div>
+                </div>
+                
+                <!-- 产品3 -->
+                <div class="product-card bg-white p-8 p-6 rounded-lg shadow-card hover:shadow-card-hover" data-category="custom" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden mb-4 rounded-lg">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/d3eaa8348635cb8eb7f3b05092fa4253~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683479&amp;x-signature=EhBM3Loijk8RMH7ROrqGUSWFRyY%3D" alt="机械密封件" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">定制产品</div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-primary">108型机械密封</h3>
+                    <p class="text-gray-600 mb-4">单端面弹簧式机械密封，适用于清水、污水、油类等介质的密封</p>
+                    <div class="flex justify-between items-center">
+                        <button class="view-details text-primary hover:text-accent transition-all-300 flex items-center" data-id="3">
+                            <span>查看详情</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                        <span class="text-sm text-gray-500">型号: 108-U1</span>
+                    </div>
+                </div>
+                
+                <!-- 产品4 -->
+                <div class="product-card bg-white p-8 p-6 rounded-lg-lg shadow-card hover:shadow-card-hover" data-category="support" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative overflow-hidden mb-4 rounded-lg">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/8e3a16c8a9909ec134b56853d93cf385~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683479&amp;x-signature=Sa5C3hH2uMMqOuIjA9Z7AbQbi2A%3D" alt="机械密封件" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-primary">密封支持系统</h3>
+                    <p class="text-gray-600 mb-4">为机械密封提供冲洗、冷却、过滤等功能，提高密封可靠性</p>
+                    <div class="flex justify-between items-center">
+                        <button class="view-details text-primary hover:text-accent transition-all-300 flex items-center" data-id="4">
+                            <span>查看详情</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                        <span class="text-sm text-gray-500">型号: SSS-2000</span>
+                    </div>
+                </div>
+                
+                <!-- 产品5 -->
+                <div class="product-card bg-white p-8 p-6 rounded-lg shadow-card hover:shadow-card-hover" data-category="custom" data-aos="fade-up" data-aos-delay="500">
+                    <div class="relative overflow-hidden mb-4 rounded-lg">
+                        <img src="https://p3-doubao-search-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/d598b6b383ed4454b7b46dd6b0ff87df~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683479&amp;x-signature=TGBX1wp5hBJL2X6u3Ug7p8lNXzg%3D" alt="机械密封件" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">定制产品</div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-primary">BMXH型机械密封</h3>
+                    <p class="text-gray-600 mb-4">多弹簧机械密封，适用于高温、高压、高速旋转设备</p>
+                    <div class="flex justify-between items-center">
+                        <button class="view-details text-primary hover:text-accent transition-all-300 flex items-center" data-id="5">
+                            <span>查看详情</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                        <span class="text-sm text-gray-500">型号: BMXH-60</span>
+                    </div>
+                </div>
+                
+                <!-- 产品6 -->
+                <div class="product-card bg-white p-8 p-6 rounded-lg-lg shadow-card hover:shadow-card-hover" data-category="standard" data-aos="fade-up" data-aos-delay="600">
+                    <div class="relative overflow-hidden mb-4 rounded-lg">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/4337657170b9263305275135e68177c2~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683485&amp;x-signature=75ZI9Vo6%2BckKWwlu1kcIHq6T8Z4%3D" alt="机械密封件" class="w-full h-64 object-cover transition-transform duration-300 hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-primary">金属波纹管密封</h3>
+                    <p class="text-gray-600 mb-4">适用于高温、高压、强腐蚀等苛刻工况的密封解决方案</p>
+                    <div class="flex justify-between items-center">
+                        <button class="view-details text-primary hover:text-accent transition-all-300 flex items-center" data-id="6">
+                            <span>查看详情</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </button>
+                        <span class="text-sm text-gray-500">型号: MWB-50</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 加载更多按钮 -->
+            <div class="text-center mt-12">
+                <button id="load-more" class="bg-primary hover:bg-primary/90 text-white py-3 px-8 rounded-md font-medium transition-all-300 flex items-center justify-center mx-auto">
+                    <span>加载更多</span>
+                    <i class="fa fa-refresh ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 解决方案 -->
+    <section id="solutions" class="py-20 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary" data-aos="fade-up">行业解决方案</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">我们为不同行业提供定制化的密封解决方案，满足各种复杂工况的需求</p>
+            </div>
+            
+            <!-- 行业解决方案 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 解决方案1 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-card hover:shadow-card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-industry text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">石油化工行业</h3>
+                    <p class="text-gray-600 mb-6">为石油化工行业提供耐高压、高温、腐蚀的密封解决方案，确保设备安全可靠运行</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">耐强腐蚀介质密封</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">高温高压密封系统</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">零泄漏密封技术</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                        <span>查看详情</span>
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 解决方案2 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-card hover:shadow-card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-bolt text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">电力行业</h3>
+                    <p class="text-gray-600 mb-6">为火力发电、水力发电、核能发电等提供高效可靠的密封解决方案，确保设备长期稳定运行</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">汽轮机密封系统</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">锅炉给水泵密封</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">循环水泵密封</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                        <span>查看详情</span>
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 解决方案3 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-card hover:shadow-card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-tint text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">水处理行业</h3>
+                    <p class="text-gray-600 mb-6">为自来水处理、污水处理、海水淡化等提供耐磨损、长寿命的密封解决方案</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">污水泵机械密封</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">清水泵机械密封</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">耐腐蚀密封材料</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                        <span>查看详情</span>
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 解决方案4 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-card hover:shadow-card-hover" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-flask text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">制药行业</h3>
+                    <p class="text-gray-600 mb-6">为制药行业提供符合FDA标准的卫生级密封解决方案，确保药品生产过程的安全卫生</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">卫生级机械密封</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">FDA认证材料</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">易清洁设计</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                        <span>查看详情</span>
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 解决方案5 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-card hover:shadow-card-hover" data-aos="fade-up" data-aos-delay="500">
+                    <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-cutlery text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">食品饮料行业</h3>
+                    <p class="text-gray-600 mb-6">为食品饮料行业提供卫生级、易清洁的密封解决方案，确保产品安全卫生</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">卫生级机械密封</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">食品级材料</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">易清洁设计</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                        <span>查看详情</span>
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 解决方案6 -->
+                <div class="solution-card bg-white p-8 rounded-lg shadow-card hover:shadow-card-hover" data-aos="fade-up" data-aos-delay="600">
+                    <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-cogs text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">矿山冶金行业</h3>
+                    <p class="text-gray-600 mb-6">为矿山冶金行业提供耐磨损、抗堵塞的密封解决方案，适应恶劣的工作环境</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">耐磨机械密封</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">抗堵塞设计</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check text-green-500 mr-2"></i>
+                            <span class="text-gray-700">高可靠性密封系统</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                        <span>查看详情</span>
+                        <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 案例展示 -->
+            <div class="mt-24">
+                <h3 class="text-2xl font-bold mb-12 text-center text-primary" data-aos="fade-up">成功案例</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div data-aos="fade-right">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/81cd0a88f1440a2a2360bdbfcfef7f08~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683485&amp;x-signature=DvT3at8n5KfVfNrOhKwZjYgmXq0%3D" alt="工业自动化解决方案" class="rounded-lg shadow-lg w-full h-auto">
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-4 text-primary" data-aos="fade-up">某大型石化企业密封改造项目</h4>
+                        <p class="text-gray-700 mb-6" data-aos="fade-up" data-aos-delay="100">客户面临的挑战：原有密封系统泄漏严重，导致生产效率低下，维护成本高，存在安全隐患。</p>
+                        <p class="text-gray-700 mb-6" data-aos="fade-up" data-aos-delay="200">我们的解决方案：为客户提供定制化的金属波纹管密封系统，采用先进的密封材料和结构设计，提高密封可靠性。</p>
+                        <div class="bg-primary/5 p-6 rounded-lg mb-6" data-aos="fade-up" data-aos-delay="300">
+                            <h5 class="font-bold mb-2">客户收益：</h5>
+                            <ul class="space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                                    <span class="text-gray-700">泄漏量减少95%以上</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                                    <span class="text-gray-700">维护周期延长3倍</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                                    <span class="text-gray-700">年节约维护成本200万元</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="#" class="bg-primary hover:bg-primary/90 text-white py-2 px-6 rounded-md font-medium transition-all-300 inline-flex items-center" data-aos="fade-up" data-aos-delay="400">
+                            <span>查看更多案例</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 企业优势 -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary" data-aos="fade-up">企业优势</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">我们拥有先进的生产设备、专业的研发团队和严格的质量控制体系，为客户提供高品质的产品和服务</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 优势1 -->
+                <div class="bg-white p-8 rounded-lg shadow-card text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-primary/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-certificate text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">技术实力</h3>
+                    <p class="text-gray-600">拥有多项专利技术，专业研发团队，持续创新能力强</p>
+                </div>
+                
+                <!-- 优势2 -->
+                <div class="bg-white p-8 rounded-lg shadow-card text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-primary/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-cogs text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">先进设备</h3>
+                    <p class="text-gray-600">引进国际先进生产设备，实现自动化生产，确保产品一致性</p>
+                </div>
+                
+                <!-- 优势3 -->
+                <div class="bg-white p-8 rounded-lg shadow-card text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-primary/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-check-square-o text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">质量控制</h3>
+                    <p class="text-gray-600">严格的质量管理体系，从原材料到成品全程检测，确保产品质量</p>
+                </div>
+                
+                <!-- 优势4 -->
+                <div class="bg-white p-8 rounded-lg shadow-card text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-primary/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-globe text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-primary">全球服务</h3>
+                    <p class="text-gray-600">全球服务网络，快速响应客户需求，提供专业技术支持</p>
+                </div>
+            </div>
+            
+            <!-- 资质认证 -->
+            <div class="mt-24">
+                <h3 class="text-2xl font-bold mb-12 text-center text-primary" data-aos="fade-up">资质认证</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-32" data-aos="fade-up" data-aos-delay="100">
+                        <span class="text-center text-primary font-bold">ISO 9001</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-32" data-aos="fade-up" data-aos-delay="200">
+                        <span class="text-center text-primary font-bold">ISO 14001</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-32" data-aos="fade-up" data-aos-delay="300">
+                        <span class="text-center text-primary font-bold">API 682</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-32" data-aos="fade-up" data-aos-delay="400">
+                        <span class="text-center text-primary font-bold">CE 认证</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-32" data-aos="fade-up" data-aos-delay="500">
+                        <span class="text-center text-primary font-bold">FDA 认证</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-32" data-aos="fade-up" data-aos-delay="600">
+                        <span class="text-center text-primary font-bold">ATEX 认证</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 合作伙伴 -->
+            <div class="mt-24">
+                <h3 class="text-2xl font-bold mb-12 text-center text-primary" data-aos="fade-up">合作伙伴</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-24 grayscale hover:grayscale-0 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                        <span class="text-center text-gray-500 font-bold">合作伙伴1</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-24 grayscale hover:grayscale-0 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                        <span class="text-center text-gray-500 font-bold">合作伙伴2</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-24 grayscale hover:grayscale-0 transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                        <span class="text-center text-gray-500 font-bold">合作伙伴3</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-24 grayscale hover:grayscale-0 transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+                        <span class="text-center text-gray-500 font-bold">合作伙伴4</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-24 grayscale hover:grayscale-0 transition-all duration-300" data-aos="fade-up" data-aos-delay="500">
+                        <span class="text-center text-gray-500 font-bold">合作伙伴5</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-card flex items-center justify-center h-24 grayscale hover:grayscale-0 transition-all duration-300" data-aos="fade-up" data-aos-delay="600">
+                        <span class="text-center text-gray-500 font-bold">合作伙伴6</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 新闻中心 -->
+    <section id="news" class="py-20 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary" data-aos="fade-up">新闻中心</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">了解公司最新动态、行业资讯和技术发展</p>
+            </div>
+            
+            <!-- 新闻分类 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up" data-aos-delay="300">
+                <button class="news-filter active bg-primary text-white py-2 px-6 rounded-full transition-all-300" data-category="all">全部</button>
+                <button class="news-filter bg-gray-200 hover:bg-primary hover:text-white py-2 px-6 rounded-full transition-all-300" data-category="company">公司新闻</button>
+                <button class="news-filter bg-gray-200 hover:bg-primary hover:text-white py-2 px-6 rounded-full transition-all-300" data-category="industry">行业资讯</button>
+                <button class="news-filter bg-gray-200 hover:bg-primary hover:text-white py-2 px-6 rounded-full transition-all-300" data-category="event">活动公告</button>
+            </div>
+            
+            <!-- 新闻列表 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 新闻1 -->
+                <div class="news-card bg-white rounded-lg shadow-card overflow-hidden" data-category="company" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/89c6df73062b61d88a605b51f11cca40~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683485&amp;x-signature=QdyMLOlDYXHN6K8kOuwfNRI1U9I%3D" alt="公司新闻" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">公司新闻</span>
+                            <span class="text-gray-500 text-sm ml-auto">2025-07-15</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-primary">公司成功研发新一代高性能机械密封件</h3>
+                        <p class="text-gray-600 mb-4">我公司研发团队经过两年努力，成功开发出新一代高性能机械密封件，该产品具有更高的耐磨性和耐腐蚀性...</p>
+                        <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                            <span>阅读更多</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 新闻2 -->
+                <div class="news-card bg-white rounded-lg shadow-card overflow-hidden" data-category="industry" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/c64fc2e8ff5e4515ac6362b2c314295b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683485&amp;x-signature=f%2FW3xcHO5knplogWfODAYr65k%2Fg%3D" alt="行业资讯" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">行业资讯</span>
+                            <span class="text-gray-500 text-sm ml-auto">2025-07-10</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-primary">机械密封行业发展趋势分析</h3>
+                        <p class="text-gray-600 mb-4">随着工业自动化程度的提升以及对节能减排要求的不断提高，机械密封件的技术含量和应用价值日益凸显...</p>
+                        <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                            <span>阅读更多</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 新闻3 -->
+                <div class="news-card bg-white rounded-lg shadow-card overflow-hidden" data-category="event" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/image/d6fb7e57ece39f18c3c6d9c9e3be6ecf~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683485&amp;x-signature=l7Mlv85F0uX8kQ9Ilf0sH7UeAnI%3D" alt="活动公告" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded">活动公告</span>
+                            <span class="text-gray-500 text-sm ml-auto">2025-07-05</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-primary">公司将参加2025年国际工业自动化设备展览会</h3>
+                        <p class="text-gray-600 mb-4">我公司将于2025年8月15日至18日参加在上海举办的国际工业自动化设备展览会，欢迎新老客户莅临参观...</p>
+                        <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                            <span>阅读更多</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 新闻4 -->
+                <div class="news-card bg-white rounded-lg shadow-card overflow-hidden" data-category="company" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/83a58ea2a2e94d3f866a4a8fcfe48181~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683485&amp;x-signature=3vSBb1iDutJKoCUtr%2FfwogDP4ps%3D" alt="公司新闻" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">公司新闻</span>
+                            <span class="text-gray-500 text-sm ml-auto">2025-06-28</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-primary">公司获得ISO 45001职业健康安全管理体系认证</h3>
+                        <p class="text-gray-600 mb-4">我公司顺利通过ISO 45001职业健康安全管理体系认证，标志着公司在职业健康安全管理方面达到国际先进水平...</p>
+                        <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                            <span>阅读更多</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 新闻5 -->
+                <div class="news-card bg-white rounded-lg shadow-card overflow-hidden" data-category="industry" data-aos="fade-up" data-aos-delay="500">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/dfc63e5f74062602522dad987958afed~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683485&amp;x-signature=8j33fBGKO5TFRAhyPHdPlyRbX8c%3D" alt="行业资讯" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">行业资讯</span>
+                            <span class="text-gray-500 text-sm ml-auto">2025-06-20</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-primary">新能源行业对机械密封技术的新要求</h3>
+                        <p class="text-gray-600 mb-4">随着新能源行业的快速发展，对机械密封技术提出了更高的要求，包括更高的可靠性、更低的泄漏率和更长的使用寿命...</p>
+                        <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                            <span>阅读更多</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 新闻6 -->
+                <div class="news-card bg-white rounded-lg shadow-card overflow-hidden" data-category="event" data-aos="fade-up" data-aos-delay="600">
+                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/373b572b3f4a4c3b686475019981fb99~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1765683485&amp;x-signature=golTj8rq%2FIfdp%2F77xcTU2brzXcM%3D" alt="活动公告" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded">活动公告</span>
+                            <span class="text-gray-500 text-sm ml-auto">2025-06-15</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-primary">公司将举办2025年度技术研讨会</h3>
+                        <p class="text-gray-600 mb-4">我公司将于2025年7月25日举办年度技术研讨会，邀请行业专家和客户共同探讨机械密封技术的最新发展和应用...</p>
+                        <a href="#" class="text-primary hover:text-accent transition-all-300 flex items-center">
+                            <span>阅读更多</span>
+                            <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 分页 -->
+            <div class="flex justify-center mt-12">
+                <nav class="inline-flex rounded-md shadow">
+                    <a href="#" class="py-2 px-4 bg-white border border-gray-300 rounded-l-md text-gray-700 hover:bg-gray-50">上一页</a>
+                    <a href="#" class="py-2 px-4 bg-primary text-white border border-primary">1</a>
+                    <a href="#" class="py-2 px-4 bg-white border border-gray-300 text-gray-700 hover:bg-gray-50">2</a>
+                    <a href="#" class="py-2 px-4 bg-white border border-gray-300 text-gray-700 hover:bg-gray-50">3</a>
+                    <a href="#" class="py-2 px-4 bg-white border border-gray-300 rounded-r-md text-gray-700 hover:bg-gray-50">下一页</a>
+                </nav>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-primary" data-aos="fade-up">联系我们</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">无论您有任何问题或需求，我们的团队随时为您提供帮助和支持</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- 联系表单 -->
+                <div class="bg-white p-8 rounded-lg shadow-card" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6 text-primary">发送消息</h3>
+                    <form id="contact-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-2">姓名 *</label>
+                                <input type="text" id="name" name="name" class="contact-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required="">
+                            </div>
+                            <div>
+                                <label for="company" class="block text-gray-700 mb-2">公司名称 *</label>
+                                <input type="text" id="company" name="company" class="contact-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required="">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-2">电子邮箱 *</label>
+                                <input type="email" id="email" name="email" class="contact-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required="">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-gray-700 mb-2">电话 *</label>
+                                <input type="tel" id="phone" name="phone" class="contact-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required="">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="subject" class="block text-gray-700 mb-2">主题 *</label>
+                            <select id="subject" name="subject" class="contact-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required="">
+                                <option value="">请选择</option>
+                                <option value="product">产品咨询</option>
+                                <option value="solution">解决方案咨询</option>
+                                <option value="support">技术支持</option>
+                                <option value="cooperation">合作洽谈</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 mb-2">消息内容 *</label>
+                            <textarea id="message" name="message" rows="5" class="contact-input w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none" required=""></textarea>
+                        </div>
+                        <div class="flex items-center mb-6">
+                            <input type="checkbox" id="privacy" name="privacy" class="mr-2" required="">
+                            <label for="privacy" class="text-gray-700 text-sm">我同意贵公司的<a href="#" class="text-primary hover:underline">隐私政策</a></label>
+                        </div>
+                        <button type="submit" id="submit-form" class="bg-primary hover:bg-primary/90 text-white py-3 px-8 rounded-md font-medium transition-all-300 flex items-center">
+                            <span>发送消息</span>
+                            <i class="fa fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                    
+                    <!-- 提交成功提示 -->
+                    <div id="success-message" class="hidden mt-6 p-4 bg-green-100 text-green-700 rounded-md">
+                        <div class="flex items-center">
+                            <i class="fa fa-check-circle text-green-500 mr-2"></i>
+                            <span>消息已成功发送，我们将尽快与您联系！</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 联系信息 -->
+                <div data-aos="fade-left">
+                    <div class="bg-white p-8 rounded-lg shadow-card mb-8">
+                        <h3 class="text-2xl font-bold mb-6 text-primary">联系方式</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <div class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-map-marker text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">公司地址</h4>
+                                    <p class="text-gray-700">中国 江苏 苏州 张家港市金港镇德积福民村(天霸路)</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-phone text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">电话</h4>
+                                    <p class="text-gray-700">0512-12345678</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-envelope text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">电子邮箱</h4>
+                                    <p class="text-gray-700">info@johnbollman-industrial.com</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fa fa-clock-o text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">工作时间</h4>
+                                    <p class="text-gray-700">周一至周五: 9:00 - 18:00</p>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <!-- 社交媒体 -->
+                        <div class="mt-8">
+                            <h4 class="font-bold mb-4">关注我们</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all-300">
+                                    <i class="fa fa-weixin"></i>
+                                </a>
+                                <a href="#" class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all-300">
+                                    <i class="fa fa-weibo"></i>
+                                </a>
+                                <a href="#" class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all-300">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                                <a href="#" class="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all-300">
+                                    <i class="fa fa-youtube-play"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 全球服务网络 -->
+                    <div class="bg-white p-8 rounded-lg shadow-card">
+                        <h3 class="text-2xl font-bold mb-6 text-primary">全球服务网络</h3>
+                        <p class="text-gray-700 mb-6">我们在全球200多个地区设有服务中心，为客户提供快速响应与专业支持</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-4 rounded-md">
+                                <h4 class="font-bold mb-2">亚太地区</h4>
+                                <p class="text-gray-700 text-sm">中国、日本、韩国、新加坡、印度、澳大利亚等</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-md">
+                                <h4 class="font-bold mb-2">欧洲地区</h4>
+                                <p class="text-gray-700 text-sm">德国、法国、英国、意大利、西班牙等</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-md">
+                                <h4 class="font-bold mb-2">北美地区</h4>
+                                <p class="text-gray-700 text-sm">美国、加拿大、墨西哥等</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-md">
+                                <h4 class="font-bold mb-2">中东和非洲</h4>
+                                <p class="text-gray-700 text-sm">阿联酋、沙特阿拉伯、南非等</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- 公司信息 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">约翰博尔曼工业装备</h3>
+                    <p class="text-gray-400 mb-4">专业研发、生产、销售机械密封件的高新技术企业，致力于为全球客户提供高品质的密封解决方案</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 快速链接 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-all-300">首页</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-all-300">关于我们</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-white transition-all-300">产品中心</a></li>
+                        <li><a href="#solutions" class="text-gray-400 hover:text-white transition-all-300">解决方案</a></li>
+                        <li><a href="#news" class="text-gray-400 hover:text-white transition-all-300">新闻中心</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-all-300">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 产品分类 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">产品分类</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">标准密封件</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">定制密封件</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">密封支持系统</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">密封面技术</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">动力传动联轴器</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">过滤系统</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 联系方式 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">联系方式</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fa fa-map-marker mr-2 text-accent"></i>
+                            <span class="text-gray-400">中国 江苏 苏州 张家港市金港镇德积福民村(天霸路)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-2 text-accent"></i>
+                            <span class="text-gray-400">0512-12345678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-2 text-accent"></i>
+                            <span class="text-gray-400">info@johnbollman-industrial.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-clock-o mr-2 text-accent"></i>
+                            <span class="text-gray-400">周一至周五: 9:00 - 18:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 版权信息 -->
+            <div class="border-t border-gray-800 pt-8 mt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 约翰博尔曼工业装备. 保留所有权利.</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-all-300">隐私政策</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-all-300">使用条款</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-all-300">网站地图</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+    
+    <!-- 产品详情模态框 -->
+    <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-primary" id="modal-title">产品详情</h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700 text-2xl">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </div>
+                <div id="modal-content">
+                    <!-- 产品详情内容将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化AOS动画库
+            AOS.init({
+                duration: 800,
+                once: true
+            });
+            
+            // 导航栏滚动效果
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('nav-scrolled');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                }
+            });
+            
+            // 移动端菜单
+            const menuToggle = document.getElementById('menu-toggle');
+            const closeMenu = document.getElementById('close-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('overlay');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            function closeMenuHandler() {
+                mobileMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            closeMenu.addEventListener('click', closeMenuHandler);
+            overlay.addEventListener('click', closeMenuHandler);
+            
+            // 轮播图
+            const carousel = document.querySelector('.carousel');
+            const carouselInner = carousel.querySelector('.carousel-inner');
+            const carouselItems = carousel.querySelectorAll('.carousel-item');
+            const indicators = carousel.querySelectorAll('.carousel-indicator');
+            const prevBtn = carousel.querySelector('.carousel-control-prev');
+            const nextBtn = carousel.querySelector('.carousel-control-next');
+            
+            let currentIndex = 0;
+            const itemCount = carouselItems.length;
+            
+            function updateCarousel() {
+                carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+                
+                // 更新指示器
+                indicators.forEach((indicator, index) => {
+                    if (index === currentIndex) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+            
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % itemCount;
+                updateCarousel();
+            }
+            
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + itemCount) % itemCount;
+                updateCarousel();
+            }
+            
+            // 自动轮播
+            let autoplayInterval = setInterval(nextSlide, 5000);
+            
+            // 点击指示器切换轮播
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    currentIndex = index;
+                    updateCarousel();
+                    clearInterval(autoplayInterval);
+                    autoplayInterval = setInterval(nextSlide, 5000);
+                });
+            });
+            
+            // 点击前后按钮切换轮播
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                clearInterval(autoplayInterval);
+                autoplayInterval = setInterval(nextSlide, 5000);
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                clearInterval(autoplayInterval);
+                autoplayInterval = setInterval(nextSlide, 5000);
+            });
+            
+            // 产品筛选
+            const productFilters = document.querySelectorAll('.product-filter');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productFilters.forEach(filter => {
+                filter.addEventListener('click', () => {
+                    // 更新筛选按钮样式
+                    productFilters.forEach(btn => {
+                        btn.classList.remove('active', 'bg-primary', 'text-white');
+                        btn.classList.add('bg-gray-200', 'hover:bg-primary', 'hover:text-white');
+                    });
+                    filter.classList.add('active', 'bg-primary', 'text-white');
+                    filter.classList.remove('bg-gray-200', 'hover:bg-primary', 'hover:text-white');
+                    
+                    const category = filter.getAttribute('data-category');
+                    
+                    // 筛选产品
+                    productCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // 新闻筛选
+            const newsFilters = document.querySelectorAll('.news-filter');
+            const newsCards = document.querySelectorAll('.news-card');
+            
+            newsFilters.forEach(filter => {
+                filter.addEventListener('click', () => {
+                    // 更新筛选按钮样式
+                    newsFilters.forEach(btn => {
+                        btn.classList.remove('active', 'bg-primary', 'text-white');
+                        btn.classList.add('bg-gray-200', 'hover:bg-primary', 'hover:text-white');
+                    });
+                    filter.classList.add('active', 'bg-primary', 'text-white');
+                    filter.classList.remove('bg-gray-200', 'hover:bg-primary', 'hover:text-white');
+                    
+                    const category = filter.getAttribute('data-category');
+                    
+                    // 筛选新闻
+                    newsCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // 产品详情模态框
+            const productModal = document.getElementById('product-modal');
+            const closeModal = document.getElementById('close-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            const viewDetailsBtns = document.querySelectorAll('.view-details');
+            
+            // 产品详情数据
+            const productDetails = {
+                1: {
+                    title: 'BIA型机械密封',
+                    images: [
+                        'https://p11-doubao-search-sign.byteimg.com/labis/9548e1a86e3a91dbd819f05005a54e9a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1765683479&x-signature=UXMFfM%2FuMqp6FSiwdXV4x%2FfZMcQ%3D'
+                    ],
+                    description: 'BIA型机械密封是一种单端面非平衡型机械密封，适用于清水泵、化工泵等旋转轴密封。该产品采用先进的结构设计和优质材料，具有良好的密封性能和较长的使用寿命。',
+                    features: [
+                        '单端面非平衡型结构',
+                        '弹簧外置式设计，便于安装和维护',
+                        '多种材料组合，适应不同工况',
+                        '适用于清水、污水、油类等介质',
+                        '温度范围：-20℃~180℃',
+                        '压力范围：≤1.6MPa'
+                    ],
+                    applications: [
+                        '清水泵',
+                        '化工泵',
+                        '离心泵',
+                        '漩涡泵',
+                        '潜水泵'
+                    ],
+                    specifications: `
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="border border-gray-300 px-4 py-2">型号</th>
+                                    <th class="border border-gray-300 px-4 py-2">轴径(mm)</th>
+                                    <th class="border border-gray-300 px-4 py-2">密封面材质</th>
+                                    <th class="border border-gray-300 px-4 py-2">最大压力(MPa)</th>
+                                    <th class="border border-gray-300 px-4 py-2">最高温度(℃)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">BIA-18</td>
+                                    <td class="border border-gray-300 px-4 py-2">18</td>
+                                    <td class="border border-gray-300 px-4 py-2">石墨/氧化铝</td>
+                                    <td class="border border-gray-300 px-4 py-2">1.6</td>
+                                    <td class="border border-gray-300 px-4 py-2">180</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">BIA-20</td>
+                                    <td class="border border-gray-300 px-4 py-2">20</td>
+                                    <td class="border border-gray-300 px-4 py-2">石墨/氧化铝</td>
+                                    <td class="border border-gray-300 px-4 py-2">1.6</td>
+                                    <td class="border border-gray-300 px-4 py-2">180</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">BIA-25</td>
+                                    <td class="border border-gray-300 px-4 py-2">25</td>
+                                    <td class="border border-gray-300 px-4 py-2">石墨/氧化铝</td>
+                                    <td class="border border-gray-300 px-4 py-2">1.6</td>
+                                    <td class="border border-gray-300 px-4 py-2">180</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">BIA-30</td>
+                                    <td class="border border-gray-300 px-4 py-2">30</td>
+                                    <td class="border border-gray-300 px-4 py-2">石墨/氧化铝</td>
+                                    <td class="border border-gray-300 px-4 py-2">1.6</td>
+                                    <td class="border border-gray-300 px-4 py-2">180</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">BIA-35</td>
+                                    <td class="border border-gray-300 px-4 py-2">35</td>
+                                    <td class="border border-gray-300 px-4 py-2">石墨/氧化铝</td>
+                                    <td class="border border-gray-300 px-4 py-2">1.6</td>
+                                    <td class="border border-gray-300 px-4 py-2">180</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                },
+                2: {
+                    title: 'SB系列机械密封',
+                    images: [
+                        'https://p11-doubao-search-sign.byteimg.com/labis/fe204c908e96319bd50aba69b081f0f0~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1765683479&x-signature=ZHU9L7jXYeMBN3wSZcRTiOEjEbY%3D'
+                    ],
+                    description: 'SB系列机械密封是一种双端面机械密封，适用于高温、高压、腐蚀性介质等苛刻工况。该产品采用先进的结构设计和优质材料，具有良好的密封性能和较长的使用寿命。',
+                    features: [
+                        '双端面平衡型结构',
+                        '多弹簧设计，受力均匀',
+                        '多种材料组合，适应不同工况',
+                        '适用于高温、高压、腐蚀性介质',
+                        '温度范围：-40℃~250℃',
+                        '压力范围：≤4.0MPa'
+                    ],
+                    applications: [
+                        '化工泵',
+                        '高温泵',
+                        '高压泵',
+                        '耐腐蚀泵',
+                        '搅拌器'
+                    ],
+                    specifications: `
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="border border-gray-300 px-4 py-2">型号</th>
+                                    <th class="border border-gray-300 px-4 py-2">轴径(mm)</th>
+                                    <th class="border border-gray-300 px-4 py-2">密封面材质</th>
+                                    <th class="border border-gray-300 px-4 py-2">最大压力(MPa)</th>
+                                    <th class="border border-gray-300 px-4 py-2">最高温度(℃)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">SB34J-R</td>
+                                    <td class="border border-gray-300 px-4 py-2">20-100</td>
+                                    <td class="border border-gray-300 px-4 py-2">碳化硅/碳化硅</td>
+                                    <td class="border border-gray-300 px-4 py-2">4.0</td>
+                                    <td class="border border-gray-300 px-4 py-2">250</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">SB35J-R</td>
+                                    <td class="border border-gray-300 px-4 py-2">20-100</td>
+                                    <td class="border border-gray-300 px-4 py-2">碳化硅/硬质合金</td>
+                                    <td class="border border-gray-300 px-4 py-2">4.0</td>
+                                    <td class="border border-gray-300 px-4 py-2">250</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">SB36J-R</td>
+                                    <td class="border border-gray-300 px-4 py-2">20-100</td>
+                                    <td class="border border-gray-300 px-4 py-2">石墨/碳化硅</td>
+                                    <td class="border border-gray-300 px-4 py-2">4.0</td>
+                                    <td class="border border-gray-300 px-4 py-2">250</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                },
+                3: {
+                    title: '108型机械密封',
+                    images: [
+                        'https://p11-doubao-search-sign.byteimg.com/labis/d3eaa8348635cb8eb7f3b05092fa4253~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1765683479&x-signature=EhBM3Loijk8RMH7ROrqGUSWFRyY%3D'
+                    ],
+                    description: '108型机械密封是一种单端面弹簧式机械密封，适用于清水、污水、油类等介质的密封。该产品结构简单，安装方便，密封性能可靠。',
+                    features: [
+                        '单端面非平衡型结构',
+                        '弹簧内置式设计',
+                        '多种材料组合，适应不同工况',
+                        '适用于清水、污水、油类等介质',
+                        '温度范围：-20℃~180℃',
+                        '压力范围：≤1.6MPa'
+                    ],
+                    applications: [
+                        '清水泵',
+                        '污水泵',
+                        '离心泵',
+                        '油泵',
+                        '化工泵'
+                    ],
+                    specifications: `
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="border border-gray-300 px-4 py-2">型号</th>
+                                    <th class="border border-gray-300 px-4 py-2">轴径(mm)</th>
+                                    <th class="border border-gray-300 px-4 py-2">密封面材质</th>
+                                    <th class="border border-gray-300 px-4 py-2">最大压力(MPa)</th>
+                                    <th class="border border-gray-300 px-4 py-2">最高温度(℃)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">108-U1</td>
+                                    <td class="border border-gray-300 px-4 py-2">18-100</td>
+                                    <td class="border border-gray-300 px-4 py-2">石墨/氧化铝</td>
+                                    <td class="border border-gray-300 px-4 py-2">1.6</td>
+                                    <td class="border border-gray-300 px-4 py-2">180</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">108-U2</td>
+                                    <td class="border border-gray-300 px-4 py-2">18-100</td>
+                                    <td class="border border-gray-300 px-4 py-2">石墨/碳化硅</td>
+                                    <td class="border border-gray-300 px-4 py-2">1.6</td>
+                                    <td class="border border-gray-300 px-4 py-2">180</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">108-U3</td>
+                                    <td class="border border-gray-300 px-4 py-2">18-100</td>
+                                    <td class="border border-gray-300 px-4 py-2">石墨/硬质合金</td>
+                                    <td class="border border-gray-300 px-4 py-2">1.6</td>
+                                    <td class="border border-gray-300 px-4 py-2">180</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                },
+                4: {
+                    title: '密封支持系统',
+                    images: [
+                        'https://p11-doubao-search-sign.byteimg.com/labis/8e3a16c8a9909ec134b56853d93cf385~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1765683479&x-signature=Sa5C3hH2uMMqOuIjA9Z7AbQbi2A%3D'
+                    ],
+                    description: '密封支持系统为机械密封提供冲洗、冷却、过滤等功能，提高密封可靠性和使用寿命。该系统可根据不同工况和密封要求进行定制设计。',
+                    features: [
+                        '标准化模块设计',
+                        '多种配置选项',
+                        '高效冷却和冲洗功能',
+                        '精密过滤系统',
+                        '适用于各种工况',
+                        '可定制化设计'
+                    ],
+                    applications: [
+                        '化工泵',
+                        '高温泵',
+                        '高压泵',
+                        '耐腐蚀泵',
+                        '搅拌器',
+                        '压缩机'
+                    ],
+                    specifications: `
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="border border-gray-300 px-4 py-2">型号</th>
+                                    <th class="border border-gray-300 px-4 py-2">适用密封类型</th>
+                                    <th class="border border-gray-300 px-4 py-2">最大压力(MPa)</th>
+                                    <th class="border border-gray-300 px-4 py-2">最高温度(℃)</th>
+                                    <th class="border border-gray-300 px-4 py-2">过滤精度(μm)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">SSS-1000</td>
+                                    <td class="border border-gray-300 px-4 py-2">单端面密封</td>
+                                    <td class="border border-gray-300 px-4 py-2">2.5</td>
+                                    <td class="border border-gray-300 px-4 py-2">200</td>
+                                    <td class="border border-gray-300 px-4 py-2">25</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">SSS-2000</td>
+                                    <td class="border border-gray-300 px-4 py-2">双端面密封</td>
+                                    <td class="border border-gray-300 px-4 py-2">4.0</td>
+                                    <td class="border border-gray-300 px-4 py-2">250</td>
+                                    <td class="border border-gray-300 px-4 py-2">10</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">SSS-3000</td>
+                                    <td class="border border-gray-300 px-4 py-2">集装式密封</td>
+                                    <td class="border border-gray-300 px-4 py-2">6.3</td>
+                                    <td class="border border-gray-300 px-4 py-2">300</td>
+                                    <td class="border border-gray-300 px-4 py-2">5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                },
+                5: {
+                    title: 'BMXH型机械密封',
+                    images: [
+                        'https://p3-doubao-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/d598b6b383ed4454b7b46dd6b0ff87df~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1765683479&x-signature=TGBX1wp5hBJL2X6u3Ug7p8lNXzg%3D'
+                    ],
+                    description: 'BMXH型机械密封是一种多弹簧机械密封，适用于高温、高压、高速旋转设备。该产品采用先进的结构设计和优质材料，具有良好的密封性能和较长的使用寿命。',
+                    features: [
+                        '多弹簧平衡型结构',
+                        '金属波纹管设计',
+                        '多种材料组合，适应不同工况',
+                        '适用于高温、高压、高速旋转设备',
+                        '温度范围：-40℃~300℃',
+                        '压力范围：≤6.3MPa'
+                    ],
+                    applications: [
+                        '高温泵',
+                        '高压泵',
+                        '高速泵',
+                        '压缩机',
+                        '汽轮机'
+                    ],
+                    specifications: `
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="border border-gray-300 px-4 py-2">型号</th>
+                                    <th class="border border-gray-300 px-4 py-2">轴径(mm)</th>
+                                    <th class="border border-gray-300 px-4 py-2">密封面材质</th>
+                                    <th class="border border-gray-300 px-4 py-2">最大压力(MPa)</th>
+                                    <th class="border border-gray-300 px-4 py-2">最高温度(℃)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">BMXH-40</td>
+                                    <td class="border border-gray-300 px-4 py-2">40</td>
+                                    <td class="border border-gray-300 px-4 py-2">碳化硅/碳化硅</td>
+                                    <td class="border border-gray-300 px-4 py-2">6.3</td>
+                                    <td class="border border-gray-300 px-4 py-2">300</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">BMXH-50</td>
+                                    <td class="border border-gray-300 px-4 py-2">50</td>
+                                    <td class="border border-gray-300 px-4 py-2">碳化硅/碳化硅</td>
+                                    <td class="border border-gray-300 px-4 py-2">6.3</td>
+                                    <td class="border border-gray-300 px-4 py-2">300</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">BMXH-60</td>
+                                    <td class="border border-gray-300 px-4 py-2">60</td>
+                                    <td class="border border-gray-300 px-4 py-2">碳化硅/碳化硅</td>
+                                    <td class="border border-gray-300 px-4 py-2">6.3</td>
+                                    <td class="border border-gray-300 px-4 py-2">300</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">BMXH-80</td>
+                                    <td class="border border-gray-300 px-4 py-2">80</td>
+                                    <td class="border border-gray-300 px-4 py-2">碳化硅/碳化硅</td>
+                                    <td class="border border-gray-300 px-4 py-2">6.3</td>
+                                    <td class="border border-gray-300 px-4 py-2">300</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                },
+                6: {
+                    title: '金属波纹管密封',
+                    images: [
+                        'https://p11-doubao-search-sign.byteimg.com/labis/4337657170b9263305275135e68177c2~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1765683485&x-signature=75ZI9Vo6%2BckKWwlu1kcIHq6T8Z4%3D'
+                    ],
+                    description: '金属波纹管密封是一种高性能机械密封，适用于高温、高压、强腐蚀等苛刻工况。该产品采用金属波纹管作为弹性元件，具有良好的密封性能和较长的使用寿命。',
+                    features: [
+                        '金属波纹管结构',
+                        '无橡胶元件，适用于高温工况',
+                        '多种材料组合，适应不同工况',
+                        '适用于高温、高压、强腐蚀等苛刻工况',
+                        '温度范围：-40℃~400℃',
+                        '压力范围：≤10.0MPa'
+                    ],
+                    applications: [
+                        '高温泵',
+                        '高压泵',
+                        '耐腐蚀泵',
+                        '压缩机',
+                        '汽轮机',
+                        '反应釜'
+                    ],
+                    specifications: `
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="border border-gray-300 px-4 py-2">型号</th>
+                                    <th class="border border-gray-300 px-4 py-2">轴径(mm)</th>
+                                    <th class="border border-gray-300 px-4 py-2">密封面材质</th>
+                                    <th class="border border-gray-300 px-4 py-2">最大压力(MPa)</th>
+                                    <th class="border border-gray-300 px-4 py-2">最高温度(℃)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">MWB-30</td>
+                                    <td class="border border-gray-300 px-4 py-2">30</td>
+                                    <td class="border border-gray-300 px-4 py-2">碳化硅/碳化硅</td>
+                                    <td class="border border-gray-300 px-4 py-2">10.0</td>
+                                    <td class="border border-gray-300 px-4 py-2">400</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">MWB-40</td>
+                                    <td class="border border-gray-300 px-4 py-2">40</td>
+                                    <td class="border border-gray-300 px-4 py-2">碳化硅/碳化硅</td>
+                                    <td class="border border-gray-300 px-4 py-2">10.0</td>
+                                    <td class="border border-gray-300 px-4 py-2">400</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">MWB-50</td>
+                                    <td class="border border-gray-300 px-4 py-2">50</td>
+                                    <td class="border border-gray-300 px-4 py-2">碳化硅/碳化硅</td>
+                                    <td class="border border-gray-300 px-4 py-2">10.0</td>
+                                    <td class="border border-gray-300 px-4 py-2">400</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 px-4 py-2">MWB-60</td>
+                                    <td class="border border-gray-300 px-4 py-2">60</td>
+                                    <td class="border border-gray-300 px-4 py-2">碳化硅/碳化硅</td>
+                                    <td class="border border-gray-300 px-4 py-2">10.0</td>
+                                    <td class="border border-gray-300 px-4 py-2">400</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `
+                }
+            };
+            
+            // 打开产品详情模态框
+            viewDetailsBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const product = productDetails[productId];
+                    
+                    if (product) {
+                        modalTitle.textContent = product.title;
+                        
+                        // 构建产品详情内容
+                        let content = `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                                <div>
+                                    <img src="${product.images[0]}" alt="${product.title}" class="w-full h-auto rounded-lg">
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-4 text-primary">产品描述</h4>
+                                    <p class="text-gray-700 mb-6">${product.description}</p>
+                                    
+                                    <h4 class="text-xl font-bold mb-4 text-primary">产品特点</h4>
+                                    <ul class="list-disc pl-5 mb-6 text-gray-700">
+                        `;
+                        
+                        product.features.forEach(feature => {
+                            content += `<li class="mb-2">${feature}</li>`;
+                        });
+                        
+                        content += `
+                                    </ul>
+                                    
+                                    <h4 class="text-xl font-bold mb-4 text-primary">应用领域</h4>
+                                    <div class="flex flex-wrap gap-2 mb-6">
+                        `;
+                        
+                        product.applications.forEach(application => {
+                            content += `<span class="bg-gray-100 text-gray-800 text-sm font-medium px-3 py-1 rounded-full">${application}</span>`;
+                        });
+                        
+                        content += `
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h4 class="text-xl font-bold mb-4 text-primary">技术参数</h4>
+                            <div class="overflow-x-auto mb-8">
+                                ${product.specifications}
+                            </div>
+                            
+                            <div class="flex justify-center">
+                                <a href="#contact" class="bg-primary hover:bg-primary/90 text-white py-3 px-8 rounded-md font-medium transition-all-300 flex items-center" id="contact-for-product">
+                                    <span>联系我们</span>
+                                    <i class="fa fa-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        `;
+                        
+                        modalContent.innerHTML = content;
+                        productModal.classList.remove('hidden');
+                        document.body.style.overflow = 'hidden';
+                        
+                        // 点击联系我们按钮关闭模态框并滚动到联系表单
+                        const contactForProductBtn = document.getElementById('contact-for-product');
+                        if (contactForProductBtn) {
+                            contactForProductBtn.addEventListener('click', function(e) {
+                                e.preventDefault();
+                                closeModalHandler();
+                                setTimeout(() => {
+                                    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                                }, 300);
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // 关闭产品详情模态框
+            function closeModalHandler() {
+                productModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+            
+            closeModal.addEventListener('click', closeModalHandler);
+            
+            // 点击模态框外部关闭模态框
+            productModal.addEventListener('click', function(e) {
+                if (e.target === productModal) {
+                    closeModalHandler();
+                }
+            });
+            
+            // 联系表单提交
+            const contactForm = document.getElementById('contact-form');
+            const successMessage = document.getElementById('success-message');
+            const submitBtn = document.getElementById('submit-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 显示加载状态
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<div class="loader mr-2"></div><span>发送中...</span>';
+                
+                // 模拟表单提交
+                setTimeout(() => {
+                    // 显示成功消息
+                    successMessage.classList.remove('hidden');
+                    
+                    // 重置表单
+                    contactForm.reset();
+                    
+                    // 恢复按钮状态
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span>发送消息</span><i class="fa fa-paper-plane ml-2"></i>';
+                    
+                    // 5秒后隐藏成功消息
+                    setTimeout(() => {
+                        successMessage.classList.add('hidden');
+                    }, 5000);
+                }, 1500);
+            });
+            
+            // 返回顶部按钮
+            const backToTopBtn = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('opacity-0', 'invisible');
+                    backToTopBtn.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopBtn.classList.add('opacity-0', 'invisible');
+                    backToTopBtn.classList.remove('opacity-100', 'visible');
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 滚动显示动画
+            const fadeElements = document.querySelectorAll('.fade-in-on-scroll');
+            
+            function checkFade() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight - 100) {
+                        element.classList.add('fade-in');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkFade);
+            checkFade(); // 初始检查
+            
+            // 加载更多按钮
+            const loadMoreBtn = document.getElementById('load-more');
+            
+            loadMoreBtn.addEventListener('click', function() {
+                // 显示加载状态
+                this.innerHTML = '<div class="loader mr-2"></div><span>加载中...</span>';
+                
+                // 模拟加载更多产品
+                setTimeout(() => {
+                    this.innerHTML = '<span>没有更多产品</span>';
+                    this.disabled = true;
+                    this.classList.add('bg-gray-500');
+                    this.classList.remove('bg-primary', 'hover:bg-primary/90');
+                }, 1500);
+            });
+        });
+    </script>
+
+
+</body></html>
